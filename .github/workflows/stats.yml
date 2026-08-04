@@ -1,4 +1,4 @@
-name: Refresh stats card
+name: Refresh language chart
 
 on:
   schedule:
@@ -36,11 +36,13 @@ jobs:
       - name: Commit if changed
         run: |
           if git diff --quiet -- assets; then
-            echo "stats unchanged, nothing to commit"
+            echo "chart unchanged, nothing to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-light.svg assets/stats-dark.svg
-          git commit -m "chore: refresh stats card"
+          # stage the directory, not named files — the filenames have changed once
+          # already, and a stale path here fails only on the day data moves
+          git add assets
+          git commit -m "chore: refresh language chart"
           git push
