@@ -5,13 +5,26 @@ This is the GitHub **profile repository** — its `README.md` renders on
 
 ## Regenerating the artwork
 
-`assets/hero-*.svg` and `assets/rule-*.svg` are generated, not hand-edited.
-The generator lives outside this repo (`build.py` + `glyphpath.py`); it bakes the
-display type into vector paths with `fontTools` so the artwork renders identically
-no matter which fonts a visitor has installed.
+`assets/hero-*.svg` and `assets/rule-*.svg` are generated, not hand-edited:
 
-If you edit an SVG by hand, edit it here and stop using the generator — otherwise
-the next run silently overwrites your changes.
+```sh
+python3 tools/build.py     # needs fontTools; rsvg-convert is optional
+```
+
+`tools/glyphpath.py` bakes the display type into vector paths with `fontTools`, so
+the artwork renders identically no matter which fonts a visitor has installed. The
+run is deterministic — regenerating without changing `tools/build.py` produces
+byte-identical files.
+
+**macOS only.** It reads New York, SF Pro and SF Mono from `/System/Library/Fonts`.
+That is also why the hero cannot be rebuilt in CI, and why only the stats card has
+a workflow.
+
+With `rsvg-convert` installed it also writes PNG proofs to `.proofs/` (gitignored)
+so layout changes can be eyeballed.
+
+If you ever edit an SVG by hand, stop using the generator for that file — the next
+run silently overwrites it.
 
 ## What GitHub allows in a README SVG
 
