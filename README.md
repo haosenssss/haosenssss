@@ -1,15 +1,8 @@
-I'm Haosen. I work on agent systems: models that plan across many steps and call tools to get
-something done.
-
-The problem underneath that is long chains fail quietly. One bad step early is enough to sink the
-whole trajectory, and a reward that only checks the final answer can't tell you which step broke.
-So most of what I do sits in post-training. Process reward models to score reasoning step by step,
-on-policy distillation to keep multimodal models faithful to what they actually saw, retrieval to
-tie the output back to real evidence.
-
----
-
+<a href="https://github.com/haosenssss/haosenssss/blob/main/cloudy.pub">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/haosenssss/haosenssss/main/assets/languages-dark.svg?v=1">
-  <img alt="Language mix across my public repositories" src="https://raw.githubusercontent.com/haosenssss/haosenssss/main/assets/languages-light.svg?v=1" width="880">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/term-phone-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/term-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/term-phone.svg">
+  <img src="assets/term.svg" width="100%" alt="A Linux terminal. whoami: cloudy. whatis cloudy: someone who builds AI agents and AI applications. Message on my VPS: there is no cloud, only cloudy. My public key, click to open it and write me a letter only I can read. which taste: /usr/bin/less. sleep 0 to 24 hours: command not found. rm -rf slop.">
 </picture>
+</a>
