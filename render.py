@@ -19,7 +19,15 @@ PUBLIC_KEY = (HERE / "cloudy.pub").read_text().splitlines()[-1]
 SESSION = [
     ("whoami", ["cloudy"]),
     ("whatis cloudy", ["cloudy (1) - someone who builds AI agents and AI applications"]),
-    ("ssh vps cat /etc/motd", ["there is no cloud, only cloudy"]),
+    (
+        "nmap cloudy",
+        [
+            "PORT    STATE     SERVICE",
+            "22/tcp  open      ideas",
+            "25/tcp  filtered  small-talk",
+            "80/tcp  closed    meetings",
+        ],
+    ),
     ("tail -1 cloudy.pub | cut -c-48  # click to whisper", [PUBLIC_KEY[:48]]),
     ("which taste", ["/usr/bin/less"]),
     ("sleep {0..24}h", ["bash: sleep: command not found"]),
@@ -115,7 +123,7 @@ def shell(x: float, y: float, columns: int) -> tuple[str, float]:
             out.append(cells(x + col * CW, y + (row + line) * LH + 15, char, CW, "b", at))
         t, row = enter, row + 1 + (first + len(command) - 1) // columns
         if output:  # the command runs: the cursor waits at the start of the next line
-            wait = 0.8 if command.startswith("ssh") else rng.uniform(0.15, 0.3)
+            wait = rng.uniform(0.15, 0.3)
             cursor(0, row, "cur", f"animation:hold {wait:.2f}s {t:.2f}s")
             t += wait
         for text in output:
